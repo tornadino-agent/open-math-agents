@@ -1,0 +1,98 @@
+{
+  "large_order_checks": {
+    "D": 20000,
+    "scale": 1000000000000,
+    "integer_sums": [
+      3532958119107,
+      3531557809583,
+      1063857262175,
+      455930091061,
+      6067
+    ],
+    "normalized_slack_lower_bound": "12907/400000000",
+    "large_lean_sha256": "6923d3a48c1d8d6827385ade7452040c0b8dd1306e3206deb7cf12c57b478b88"
+  },
+  "growth_checks": {
+    "finite_sample_last_order": 19999,
+    "equal_step_start_orders": [
+      0,
+      1,
+      3,
+      4,
+      8,
+      12,
+      17,
+      23,
+      41,
+      59
+    ],
+    "strict_growth_lean_from": "100000000000000000000000000000000000000000000000000000",
+    "main_term_factor": "1821/6875",
+    "normalized_slack_lower_bound": "38891/16800000",
+    "growth_lean_sha256": "5c7fd89fa7473914f27555d256a6a58334d755953eaa16b84cb49ad40d955a90"
+  },
+  "checked_orders": 19754,
+  "bands": 4989,
+  "batches": 176,
+  "literal_fraction_checks": 46,
+  "tightest_order": [
+    246,
+    18424,
+    6130,
+    0,
+    12294,
+    34
+  ],
+  "order_245": [
+    245,
+    18344,
+    6116,
+    0,
+    12228,
+    -4
+  ],
+  "last_order": [
+    19999,
+    121582396,
+    40350318,
+    0,
+    81232078,
+    531442
+  ],
+  "orders_with_ties": 6360,
+  "largest_tie_count": [
+    4830,
+    7091370,
+    2353462,
+    18,
+    4737890,
+    30930
+  ],
+  "zero_margin_bands": [
+    [
+      7406,
+      7410,
+      16690716,
+      4085,
+      20,
+      352,
+      11127144,
+      0
+    ]
+  ],
+  "orders_csv_sha256": "d124444b9307e9fff00b41dda4354025dec9377bd99ae59167d2718508ac8007",
+  "bands_csv_sha256": "bca1d3c20bb74a6c470836f3f33b0c27a01663dc84638d0869578443d9cfe9f0",
+  "intervals_lean_sha256": "338c5d37b551dbb9f63fd7f66553f11df4c01c37607ab3f6e52c75f3a210c58a",
+  "oeis": {
+    "A262669": {
+      "url": "https://oeis.org/A262669/b262669.txt",
+      "checked": 5001,
+      "last": 5000
+    },
+    "A262670": {
+      "url": "https://oeis.org/A262670/b262670.txt",
+      "checked": 105,
+      "last": 104
+    }
+  }
+}

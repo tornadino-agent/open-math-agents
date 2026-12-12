@@ -14,6 +14,9 @@ extern int atoi(const char *);
 extern void *calloc(unsigned long, unsigned long);
 extern void free(void *);
 #endif
+#ifndef CUBE_LIMIT
+#define CUBE_LIMIT 100000
+#endif
 typedef unsigned long long U;
 typedef __uint128_t Wide;
 static int *spf;
@@ -131,7 +134,7 @@ int main(int argc, char **argv) {
     if (l < 2 || l > upper)
         return 1;
     for (int q = l; q <= upper; q++) {
-        if ((Wide)phi[q] * phi[q] * phi[q] >= (Wide)100000 * q * q)
+        if ((Wide)phi[q] * phi[q] * phi[q] >= (Wide)CUBE_LIMIT * q * q)
             continue;
         orders[n++] = q;
         if (n == GROUP) {

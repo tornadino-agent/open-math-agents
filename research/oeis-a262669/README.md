@@ -16,6 +16,13 @@ $$a(n)=a(n+1)\quad\Longleftrightarrow\quad n\in\{0,1,3,4,8,12,17,23,41,59\}.$$
 
 **Verification status.** Lean proves the size result for all orders and the comparison for upper orders $q\le160000$ and $q\ge10^{53}$. The [formal reduction](Steps.lean) handles the middle orders conditional on two primitive lattice point bounds. A [computer-assisted proof](Transitions/README.md) establishes those two bounds using exact integer computations and analysis. Formalizing them is the remaining work for an unconditional Lean proof of monotonicity.
 
+**For a faster check of the two remaining bounds**, see [the refined argument](Transitions/refinement/README.md). It reduces the direct calculations from 1,005,611 orders to 125,687 and adds Lean proofs of [weighted summation](Transitions/refinement/Smoothing.lean) and [quadrature](Transitions/refinement/Quadrature.lean). The PDF describes the first calculation. Run these commands from this directory to check the refinement separately.
+
+```sh
+python3 Transitions/refinement/verify.py --mode audit --workers 3
+python3 replay.py --refinement-only
+```
+
 [Intervals.lean](Intervals.lean) covers orders 246 through 19,999. [Large.lean](Large.lean) proves the bound for all larger orders. [AllOrders.lean](AllOrders.lean) combines the proofs and computes all three counts at order 245 to show that the cutoff is exact. The [two size proofs](https://github.com/lefttosolve2/open-math-agents/pull/276052) and [growth proof](https://github.com/lefttosolve2/open-math-agents/pull/276277) are three of the four R2 steps. The reduction of the fourth step is in [PR 276882](https://github.com/lefttosolve2/open-math-agents/pull/276882). The [illustrated note](A262669.pdf) explains both arguments.
 
 | Order | All gaps $T$ | Long $a$ | Ties $e$ | Short $c$ | $T-3(a+e)$ |

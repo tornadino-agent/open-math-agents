@@ -2,6 +2,8 @@
 
 This is the proof for the finite comparison in [A262669, step R2.H1](../Reduction.lean). It gives a **computer-assisted mathematical proof** together with the surrounding Lean results. The [Lean reduction](../Steps.lean) isolates three statements. The [first one](../Prefix.lean) has a kernel proof. The two strip estimates below still require formalization. Their numerical checks use C and exact Python arithmetic.
 
+A [shorter verification](refinement/README.md) reduces the direct enumeration to 125,687 orders. It includes a Lean proof of the weighted sampling estimate. From this directory, run `python3 refinement/verify.py --mode audit --workers 3` to regenerate and compare both numerical checks.
+
 With the [separate large-order Lean proof](../Growth.lean), the result is that $a(n)$ never decreases, and
 
 $$a(n)=a(n+1)\quad\Longleftrightarrow\quad n\in\{0,1,3,4,8,12,17,23,41,59\}.$$

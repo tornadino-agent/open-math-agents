@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the supplied Farey proofs using a configured Lean 4 / Mathlib checkout."""
 
+import argparse
 import os
 import shutil
 import subprocess
@@ -19,6 +20,10 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refinement-only", action="store_true",
+                        help="Check just the two discrete and quadrature proof modules.")
+    short = parser.parse_args().refinement_only
     if not (FC / "lean-toolchain").is_file():
         raise SystemExit("Set FORMAL_CONJECTURES to the pinned checkout after project setup.")
     env = os.environ.copy()
@@ -37,6 +42,8 @@ def main():
             ("Statement", "OMAStatements/S_oeis_a262669"),
             ("Reduction", "OMAReductions/R_oeis_a262669_R2"),
         ):
+            if short:
+                break
             (w / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(HERE / f"{src}.lean", w / f"{name}.lean")
             subprocess.run(
@@ -53,8 +60,14 @@ def main():
             ("Prefix", None),
             ("Bridge", None),
             ("Conclusion", None),
+            ("Smoothing", None),
+            ("Quadrature", None),
         ):
-            s = (HERE / f"{src}.lean").read_text()
+            refinement = src in ("Smoothing", "Quadrature")
+            if short and not refinement:
+                continue
+            directory = HERE / "Transitions/refinement" if refinement else HERE
+            s = (directory / f"{src}.lean").read_text()
             if name:
                 s = s.replace("OMA.solution", name)
             if src == "Large":
@@ -86,6 +99,21 @@ def main():
                         "FareyTransition.equal_steps",
                     ],
                     "Conclusion": ["FareyTransition.conditional_result"],
+                    "Quadrature": [
+                        "FareySmoothing.SublevelProfile.lower",
+                        "FareySmoothing.SublevelProfile.upper",
+                        "FareySmoothing.SublevelProfile.increments",
+                        "FareySmoothing.quadrature",
+                        "FareySmoothing.weighted_area",
+                    ],
+                    "Smoothing": [
+                        "FareySmoothing.BlockBound.weighted",
+                        "FareySmoothing.weighted_profile",
+                        "FareySmoothing.Peak.variation",
+                        "FareySmoothing.branch_variation",
+                        "FareySmoothing.increment_variation",
+                        "FareySmoothing.chart_bound",
+                    ],
                 }[src]
             )
             s += "".join(

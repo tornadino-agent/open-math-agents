@@ -14,6 +14,9 @@ extern int atoi(const char *);
 extern void *calloc(unsigned long, unsigned long);
 extern void free(void *);
 #endif
+#ifndef CUBE_LIMIT
+#define CUBE_LIMIT 100000
+#endif
 typedef unsigned long long U;
 
 static int primitive(unsigned i, unsigned j) {
@@ -51,7 +54,7 @@ int main(int argc, char **argv) {
         /* Compare via floor(h^3/n), avoiding any need for 128-bit types.
            h <= n so both terms are <= n^2. */
         U h = f[n], floor_cube_div_n = h * (h * h / n) + (h * (h * h % n)) / n;
-        if (floor_cube_div_n >= 100000ULL * n)
+        if (floor_cube_div_n >= (U)CUBE_LIMIT * n)
             continue;
         if (seq++ % workers != k)
             continue;
